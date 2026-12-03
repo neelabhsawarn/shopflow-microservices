@@ -1,0 +1,17 @@
+CREATE TABLE products (
+    id UUID PRIMARY KEY,
+
+    name VARCHAR(255) NOT NULL,
+
+    description TEXT,
+
+    sku VARCHAR(100) NOT NULL UNIQUE,
+
+    price NUMERIC(12, 2) NOT NULL,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_products_price CHECK (price >= 0)
+);
